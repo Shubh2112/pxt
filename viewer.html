@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#0d1217"><title>PXT</title><style>
+:root{--bg:#f3f5f7;--card:#fff;--ink:#101820;--mute:#5f6e7c;--line:#dbe2e8;--acc:#0a7a6c;--on:#fff;--bad:#b3261e;--soft:#e6f2f0}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1217;--card:#161d24;--ink:#e9eef3;--mute:#8d9aa7;--line:#26313b;--acc:#45d1bc;--on:#04231e;--bad:#ff8f86;--soft:#12302c}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+[hidden]{display:none!important}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.screen{min-height:100%;display:flex;align-items:center;justify-content:center;padding:max(24px,env(safe-area-inset-top)) 20px 24px}
+.wrap{width:100%;max-width:420px}
+.logo{width:72px;height:72px;border-radius:20px;background:var(--acc);color:var(--on);display:grid;place-items:center;margin:0 0 18px}
+.logo svg{width:36px;height:36px;stroke-width:2}
+h1{font-size:2rem;line-height:1.1;margin:0 0 8px;letter-spacing:-.02em}
+h2{font-size:1.35rem;margin:0 0 4px;word-break:break-word}
+.sub{color:var(--mute);margin:0 0 24px}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:50px;margin-top:12px;padding:12px 16px;border:0;border-radius:14px;background:var(--acc);color:var(--on);font:inherit;font-weight:600;cursor:pointer}
+.btn.alt{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.6}
+.btn:focus-visible,.ghost:focus-visible,.bar button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.ghost{background:none;border:0;color:var(--mute);font:inherit;display:inline-flex;align-items:center;gap:6px;padding:8px 0;margin-bottom:12px;cursor:pointer}
+label.f{display:block;font-size:.85rem;color:var(--mute);margin:16px 0 6px}
+input[type=file],input[type=password]{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit}
+fieldset{border:0;padding:0;margin:18px 0 0}
+.opt{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;margin-top:8px;border:1px solid var(--line);border-radius:12px;background:var(--card);cursor:pointer}
+.opt:has(input:checked){border-color:var(--acc);background:var(--soft)}
+.opt input{margin-top:5px;accent-color:var(--acc)}
+.opt b{display:block}.opt small{color:var(--mute);display:block;line-height:1.35}
+.msg{margin-top:14px;font-size:.92rem;min-height:1.2em}.ok{color:var(--acc)}.err{color:var(--bad)}
+.note{font-size:.82rem;color:var(--mute);margin-top:16px}
+.lockic{width:64px;height:64px;border-radius:50%;background:var(--soft);color:var(--acc);display:grid;place-items:center;margin-bottom:16px}
+.lockic svg{width:30px;height:30px}
+#viewer{position:fixed;inset:0;display:flex;flex-direction:column;background:#07090c;color:#f2f5f8}
+.bar{display:flex;align-items:center;gap:6px;padding:8px 8px;background:#0e1319}
+#viewer .bar:first-child{padding-top:calc(8px + env(safe-area-inset-top))}
+.bar button{background:none;border:0;color:inherit;font:inherit;cursor:pointer;border-radius:12px}
+.ib{width:44px;height:44px;display:grid;place-items:center}
+#vName{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.bar.bot{justify-content:space-around;padding-bottom:calc(8px + env(safe-area-inset-bottom))}
+.bar.bot button{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.78rem;padding:8px 22px}
+#stage{flex:1;overflow:auto;display:flex;touch-action:pan-x pan-y pinch-zoom;background:repeating-conic-gradient(#0c1015 0 25%,#0a0d11 0 50%) 0 0/20px 20px}
+#vImg{margin:auto;max-width:100%;max-height:100%;object-fit:contain;cursor:zoom-in}
+#vImg.full{max-width:none;max-height:none;margin:0;cursor:zoom-out}
+#menu{position:absolute;right:8px;top:calc(58px + env(safe-area-inset-top));background:#1a222b;border-radius:12px;padding:4px;z-index:5;box-shadow:0 8px 24px #0008}
+#menu button{display:block;white-space:nowrap;padding:12px 16px}
+dialog{border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);width:min(92vw,440px);padding:20px}
+dialog::backdrop{background:#000a}
+dialog h3{margin:0 0 4px}
+dl{margin:12px 0 0;display:grid;grid-template-columns:auto 1fr;gap:8px 14px;font-size:.88rem}
+dt{color:var(--mute)}dd{margin:0;word-break:break-all}
+#toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#1d2630;color:#fff;padding:11px 18px;border-radius:22px;font-size:.9rem;max-width:90vw;z-index:9}
+.screen,#viewer{animation:rise .38s cubic-bezier(.2,.8,.2,1)}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+@keyframes pop2{from{opacity:0;transform:scale(.92) translateY(-6px)}to{opacity:1;transform:none}}
+@keyframes shake{20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+.shake{animation:shake .38s}
+.lockic,.logo{animation:pop .55s cubic-bezier(.2,1.3,.4,1)}
+.btn,.opt,.bar button,.ghost,.ib{transition:transform .12s,background-color .2s,filter .2s,opacity .2s}
+.btn:active,.bar button:active{transform:scale(.96)}
+.btn:hover{filter:brightness(1.07)}
+.bar button:hover{background:#ffffff14}
+#vImg{opacity:0;transform:scale(.97);transition:opacity .45s,transform .45s}
+#vImg.in{opacity:1;transform:none}
+#menu:not([hidden]){animation:pop2 .18s ease-out;transform-origin:top right}
+#menu button{display:flex;align-items:center;gap:10px}
+#menu button:hover{background:#ffffff14}
+#toast:not([hidden]){animation:rise .28s}
+.sheet{position:fixed;inset:0;z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.scrim{position:absolute;inset:0;background:#000b;opacity:0;transition:opacity .24s}
+.panel{--card:#0f151b;--ink:#e9eef3;--mute:#93a1ae;--line:#2a3541;--acc:#45d1bc;--on:#04231e;--bad:#ff8f86;--soft:#12302c;position:relative;width:min(100%,460px);max-height:90vh;overflow:auto;background:#161d24;color:#e9eef3;border:1px solid #2a3541;border-radius:24px 24px 0 0;padding:22px 20px calc(20px + env(safe-area-inset-bottom));transform:translateY(48px);opacity:0;transition:transform .3s cubic-bezier(.2,.8,.2,1),opacity .24s}
+.panel::before{content:"";display:block;width:40px;height:4px;border-radius:2px;background:#2f3b47;margin:-10px auto 14px}
+.panel h3{margin:0 0 4px;font-size:1.2rem}
+.sheet.on .scrim{opacity:1}.sheet.on .panel{transform:none;opacity:1}
+@media(min-width:600px){.sheet{align-items:center}.panel{border-radius:24px}.panel::before{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+</style></head><body>
+<section id="unlock" class="screen"><div class="wrap">
+
+<div class="lockic"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></div><h2 id="uName">Protected image</h2><p class="sub" id="uSize"></p>
+<label class="f" for="uPw">Password</label><input id="uPw" type="password" autocomplete="current-password">
+<button id="uGo" class="btn">Unlock</button><div id="uMsg" class="msg"></div>
+<p class="note">Decryption happens only in this browser. Your password and image are never uploaded.</p></div></section><section id="viewer" hidden>
+<div class="bar"><button class="ib" id="vBack" aria-label="Lock and close"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><span id="vName"></span><button class="ib" id="vDots" aria-label="More"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button></div>
+<div id="menu" hidden><button id="mPw"><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9m-4 4l3 3"/></svg> Change password</button></div>
+<div id="stage"><img id="vImg" alt=""></div>
+<div class="bar bot"><button id="bEx"><svg viewBox="0 0 24 24"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14"/></svg>Extract</button><button id="bDe"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>Details</button><button id="bLk"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>Lock</button></div></section>
+<div class="sheet" id="dDet" hidden><div class="scrim" onclick="closeSheet('#dDet')"></div><div class="panel"><h3>Details</h3><dl id="dl"></dl><button class="btn alt" onclick="closeSheet('#dDet')">Close</button></div></div>
+<div class="sheet" id="dPw" hidden><div class="scrim" onclick="closeSheet('#dPw')"></div><div class="panel"><h3>Change password</h3><p class="sub" style="margin-bottom:4px">Your image is not re-encrypted, only its key is re-protected.</p>
+<label class="f" for="p0">Old password</label><input id="p0" type="password" autocomplete="current-password">
+<label class="f" for="p1">New password</label><input id="p1" type="password" autocomplete="new-password">
+<label class="f" for="p2">Confirm new password</label><input id="p2" type="password" autocomplete="new-password">
+<div id="pMsg" class="msg"></div><button id="pGo" class="btn">Change password</button>
+<button class="btn alt" onclick="closeSheet('#dPw')">Cancel</button></div></div>
+<div id="toast" hidden></div>
+<script id="argon">@@ARGON@@</script>
+<script>
+const enc=new TextEncoder(),dec=new TextDecoder();
+const MAGIC=[0x89,0x50,0x58,0x54,0x0d,0x0a,0x1a,0x0a];
+const cat=(...a)=>{const o=new Uint8Array(a.reduce((s,x)=>s+x.length,0));let i=0;for(const x of a){o.set(x,i);i+=x.length}return o};
+const rnd=n=>crypto.getRandomValues(new Uint8Array(n));
+const hex=b=>[...b].map(x=>x.toString(16).padStart(2,'0')).join('');
+const sha=async b=>new Uint8Array(await crypto.subtle.digest('SHA-256',b));
+const hasArgon=()=>typeof hashwasm!=='undefined'&&!!hashwasm.argon2id;
+
+async function kek(pw,salt,kdf,t,m,p){
+  const pb=enc.encode(pw.normalize('NFC'));
+  if(kdf===1){
+    if(!hasArgon())throw Error('Argon2 failed to load. Connect to the internet and reload the page.');
+    return hashwasm.argon2id({password:pb,salt,parallelism:p,iterations:t,memorySize:m,hashLength:32,outputType:'binary'});
+  }
+  const k=await crypto.subtle.importKey('raw',pb,'PBKDF2',false,['deriveBits']);
+  return new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt,iterations:t},k,256));
+}
+const gcm=async(mode,key,iv,aad,data)=>new Uint8Array(await crypto.subtle[mode]({name:'AES-GCM',iv,additionalData:aad},await crypto.subtle.importKey('raw',key,'AES-GCM',false,[mode]),data));
+const pipe=async(b,C,f)=>new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new C(f))).arrayBuffer());
+
+function header(o){
+  const h=new Uint8Array(140),v=new DataView(h.buffer);
+  h.set(MAGIC,0);v.setUint16(8,1,true);v.setUint16(10,0,true);h[12]=o.kdf;h[13]=1;
+  h.set(o.id,16);h.set(o.salt,32);v.setUint32(48,o.t,true);v.setUint32(52,o.m,true);v.setUint32(56,o.p,true);
+  h.set(o.wn,60);h.set(o.wk,72);h.set(o.pn,120);v.setBigUint64(132,BigInt(o.plen),true);return h;
+}
+function parse(b){
+  if(b.length<140||MAGIC.some((x,i)=>b[i]!==x))throw Error('This is not a valid .pxt file.');
+  const v=new DataView(b.buffer,b.byteOffset,b.byteLength);
+  if(v.getUint16(8,true)!==1||b[13]!==1||(b[12]!==1&&b[12]!==2)||v.getUint16(14,true)!==0)throw Error('This PXT version or algorithm is not supported.');
+  const plen=Number(v.getBigUint64(132,true));
+  if(b.length!==140+plen)throw Error('The file is incomplete or corrupted.');
+  return{kdf:b[12],id:b.slice(16,32),salt:b.slice(32,48),t:v.getUint32(48,true),m:v.getUint32(52,true),p:v.getUint32(56,true),wn:b.slice(60,72),wk:b.slice(72,120),pn:b.slice(120,132),plen};
+}
+const sec=(t,d)=>{const h=new Uint8Array(6),v=new DataView(h.buffer);v.setUint16(0,t,true);v.setUint32(2,d.length,true);return cat(h,d)};
+function readSecs(b){const m={},v=new DataView(b.buffer,b.byteOffset,b.byteLength);let i=0;while(i+6<=b.length){const t=v.getUint16(i,true),l=v.getUint32(i+2,true);m[t]=b.subarray(i+6,i+6+l);i+=6+l}return m}
+
+async function unwrap(buf,pw){
+  const H=parse(buf),aad=buf.slice(0,32),k=await kek(pw,H.salt,H.kdf,H.t,H.m,H.p);
+  try{return{H,aad,dek:await gcm('decrypt',k,H.wn,aad,H.wk)}}catch{throw Error('WRONG')}
+}
+async function unlock(buf,pw){
+  const{H,aad,dek}=await unwrap(buf,pw);let plain;
+  try{plain=await gcm('decrypt',dek,H.pn,aad,buf.subarray(140))}catch{throw Error('CORRUPT')}
+  const s=readSecs(plain),info=JSON.parse(dec.decode(s[1])),ci=s[4][0];let body=s[4].subarray(1);
+  if(ci===2)body=await pipe(body,DecompressionStream,'deflate-raw');else if(ci!==0)throw Error('This compression method is not supported.');
+  return{H,info,bytes:body,fp:s[3],ci,ok:hex(await sha(body))===hex(s[3])};
+}
+async function convert(file,pw){
+  const raw=new Uint8Array(await file.arrayBuffer()),hash=await sha(raw);
+  let body=raw,ci=0;
+  try{const c=await pipe(raw,CompressionStream,'deflate-raw');if(c.length<raw.length){body=c;ci=2}}catch{}
+  let w=null,h=null;try{const bm=await createImageBitmap(file);w=bm.width;h=bm.height;bm.close()}catch{}
+  const nm=file.name,d=nm.lastIndexOf('.');
+  const info={name:d>0?nm.slice(0,d):nm,ext:d>0?nm.slice(d):'',mime:file.type||'application/octet-stream',size:raw.length,width:w,height:h,lastModified:file.lastModified};
+  const plain=cat(sec(1,enc.encode(JSON.stringify(info))),sec(3,hash),sec(4,cat(Uint8Array.of(ci),body)));
+  const kdf=hasArgon()?1:2,o={kdf,id:rnd(16),salt:rnd(16),t:kdf===1?3:600000,m:kdf===1?65536:0,p:kdf===1?1:0,wn:rnd(12),pn:rnd(12)};
+  const aad=header({...o,wk:new Uint8Array(48),plen:0}).slice(0,32),dek=rnd(32);
+  o.wk=await gcm('encrypt',await kek(pw,o.salt,o.kdf,o.t,o.m,o.p),o.wn,aad,dek);
+  const ct=await gcm('encrypt',dek,o.pn,aad,plain);
+  const out=cat(header({...o,plen:ct.length}),ct);
+  const r=await unlock(out,pw);
+  if(!r.ok||hex(await sha(r.bytes))!==hex(hash))throw Error('Self-test failed. The file was not saved.');
+  return{out,kdf};
+}
+async function rewrap(buf,oldPw,newPw){
+  const{H,aad,dek}=await unwrap(buf,oldPw),salt=rnd(16),wn=rnd(12);
+  const wk=await gcm('encrypt',await kek(newPw,salt,H.kdf,H.t,H.m,H.p),wn,aad,dek);
+  const out=buf.slice(),nh=header({...H,salt,wn,wk});
+  out.set(nh.subarray(32,120),32);
+  return out;
+}
+</script>
+<script id="pxtdata" type="application/octet-stream">@@DATA@@</script>
+<script>
+const EMBED=true;
+const SRC0='<!DOCTYPE html>'+document.documentElement.outerHTML;
+let SRC=SRC0;
+const $=s=>document.querySelector(s);
+const fmt=n=>n<1024?n+' B':n<1048576?(n/1024).toFixed(1)+' KB':(n/1048576).toFixed(2)+' MB';
+const msg=(el,t,ok)=>{el.textContent=t;el.className='msg '+(ok?'ok':'err')};
+const err=e=>e.message==='WRONG'?'Wrong password.':e.message==='CORRUPT'?'The file is corrupted or has been modified.':e.message;
+let tt;const toast=t=>{const e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,3500)};
+function dl(data,name,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:type||'application/octet-stream'}));a.download=name;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},5000)}
+async function run(btn,label,fn){const t=btn.innerHTML;btn.disabled=true;btn.textContent=label;try{await fn()}finally{btn.disabled=false;btn.innerHTML=t}}
+const openSheet=s=>{const e=$(s);e.hidden=false;requestAnimationFrame(()=>requestAnimationFrame(()=>e.classList.add('on')))};
+const closeSheet=s=>{const e=$(s);if(!e||e.hidden)return;e.classList.remove('on');setTimeout(()=>{e.hidden=true},260)};
+const shake=e=>{e.classList.remove('shake');void e.offsetWidth;e.classList.add('shake')};
+const b64d=s=>{const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u};
+const b64e=u=>{let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(s)};
+
+const S={buf:null,name:'',res:null,url:null};
+const views=['home','create','unlock','viewer'];
+const show=v=>views.forEach(x=>{const e=$('#'+x);if(e)e.hidden=x!==v});
+const FN=(()=>{try{return decodeURIComponent(location.pathname.split('/').pop())||'file.pxt'}catch{return 'file.pxt'}})();
+function showUnlock(){msg($('#uMsg'),'');$('#uPw').value='';show('unlock');setTimeout(()=>{try{$('#uPw').focus()}catch{}},60)}
+async function openFile(f){try{const b=new Uint8Array(await f.arrayBuffer());parse(b);S.buf=b;S.name=f.name;$('#uName').textContent=f.name;$('#uSize').textContent=fmt(b.length)+' - locked';showUnlock()}catch(e){toast(err(e))}}
+if(EMBED){try{S.buf=b64d($('#pxtdata').textContent.trim());parse(S.buf);S.name=FN;$('#uSize').textContent=fmt(S.buf.length)+' - locked'}catch(e){msg($('#uMsg'),err(e));$('#uGo').disabled=true}}
+$('#uPw').addEventListener('keydown',e=>{if(e.key==='Enter')$('#uGo').click()});
+$('#uGo').onclick=()=>run($('#uGo'),'Unlocking...',async()=>{try{
+  const r=await unlock(S.buf,$('#uPw').value);$('#uPw').value='';
+  if(!r.ok)throw Error('Integrity check failed.');
+  S.res=r;S.url=URL.createObjectURL(new Blob([r.bytes],{type:r.info.mime}));
+  $('#vName').textContent=r.info.name+r.info.ext;$('#vImg').classList.remove('full','in');$('#vImg').src=S.url;show('viewer');
+}catch(e){msg($('#uMsg'),err(e));shake($('#uPw'))}});
+$('#vImg').onclick=e=>e.target.classList.toggle('full');
+$('#vImg').onload=()=>$('#vImg').classList.add('in');
+$('#vImg').onerror=()=>toast('Your browser cannot preview this format. Use Extract to save the original file.');
+$('#vDots').onclick=()=>$('#menu').hidden=!$('#menu').hidden;
+$('#bEx').onclick=async()=>{const r=S.res;if(!r)return;
+  if(hex(await sha(r.bytes))!==hex(r.fp))return toast('Hash mismatch. Extraction was stopped.');
+  dl(r.bytes,r.info.name+r.info.ext,r.info.mime);toast('Extracted '+r.info.name+r.info.ext+'. Matches original (SHA-256).')};
+$('#bDe').onclick=async()=>{const r=S.res;if(!r)return;const i=r.info,ok=hex(await sha(r.bytes))===hex(r.fp);
+  const rows=[['Filename',i.name],['Extension',i.ext],['Format',i.mime],['File size',fmt(i.size)+' ('+i.size+' bytes)'],
+   ['Dimensions',i.width?i.width+' x '+i.height+' px':'Not available'],['Modified',i.lastModified?new Date(i.lastModified).toLocaleString():'Not available'],
+   ['PXT version','1.0'],['File ID',hex(r.H.id)],['Encryption','AES-256-GCM'],['Key derivation',r.H.kdf===1?'Argon2id':'PBKDF2-SHA256'],
+   ['Compression',r.ci===2?'deflate-raw (lossless)':'None'],['SHA-256',hex(r.fp)],['Verification',ok?'Matches original':'MISMATCH']];
+  const d=$('#dl');d.textContent='';for(const[k,v]of rows){const a=document.createElement('dt'),b=document.createElement('dd');a.textContent=k;b.textContent=v;d.append(a,b)}
+  openSheet('#dDet')};
+function lock(){
+  if(S.url)URL.revokeObjectURL(S.url);S.url=null;S.res=null;
+  $('#vImg').removeAttribute('src');$('#vImg').classList.remove('in');$('#menu').hidden=true;
+  ['#dDet','#dPw'].forEach(x=>closeSheet(x));['#p0','#p1','#p2','#uPw'].forEach(s=>$(s).value='');
+  if(!$('#viewer').hidden)showUnlock();
+}
+$('#bLk').onclick=lock;$('#vBack').onclick=lock;addEventListener('pagehide',lock);
+$('#mPw').onclick=()=>{$('#menu').hidden=true;$('#pMsg').textContent='';openSheet('#dPw')};
+$('#pGo').onclick=()=>{const m=$('#pMsg'),a=$('#p0').value,b=$('#p1').value;
+  if(!a||!b)return msg(m,'Fill in all fields.');if(b!==$('#p2').value)return msg(m,'The new passwords do not match.');
+  run($('#pGo'),'Changing...',async()=>{try{
+    const out=await rewrap(S.buf,a,b),chk=await unlock(out,b);
+    if(!chk.ok)throw Error('Verification failed. The password was not changed.');
+    S.buf=out;
+    if(EMBED){const re=new RegExp('(<script id="pxt'+'data"[^>]*>)[\\s\\S]*?(<\\/script>)');SRC=SRC.replace(re,(x,p,q)=>p+b64e(out)+q);dl(SRC,FN,'text/html')}
+    else dl(out,S.name||'image.pxt');
+    closeSheet('#dPw');['#p0','#p1','#p2'].forEach(s=>$(s).value='');
+    toast('Password changed. The updated file was downloaded. Delete the old file.');
+  }catch(e){msg(m,err(e));shake($('#p0'))}});};
+addEventListener('keydown',e=>{if(e.key==='Escape'){closeSheet('#dDet');closeSheet('#dPw');$('#menu').hidden=true}});
+$('#stage').addEventListener('click',()=>$('#menu').hidden=true);
+</script></body></html>
