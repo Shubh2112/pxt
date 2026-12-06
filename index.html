@@ -46,7 +46,7 @@ dt{color:var(--mute)}dd{margin:0;word-break:break-all}
 <body>
 <main id="home">
   <h1>PXT</h1>
-  <p class="sub">Protected Xchange Technology: original in, original out. Sab kuch tumhare browser mein hota hai, kuch upload nahi hota.</p>
+  <p class="sub">Protected Xchange Technology: original in, original out. Everything happens in your browser; nothing is uploaded.</p>
   <div class="tabs"><button id="tC" class="on">Convert</button><button id="tO">Open</button></div>
 
   <section id="pC" class="card">
@@ -58,7 +58,7 @@ dt{color:var(--mute)}dd{margin:0;word-break:break-all}
     <input id="cPw2" type="password" autocomplete="new-password">
     <button id="cGo" class="btn">Convert to .pxt</button>
     <div id="cMsg" class="msg"></div>
-    <p class="warn">Password bhoolne par file kabhi nahi khulegi. Recovery ka koi tareeka nahi hai.</p>
+    <p class="warn">If you forget the password, the file will never open. There is no way to recover it.</p>
   </section>
 
   <section id="pO" class="card" hidden>
@@ -123,7 +123,7 @@ function header(o){
 function parse(b){
   if(b.length<140||MAGIC.some((x,i)=>b[i]!==x))throw Error('Ye valid .pxt file nahi hai.');
   const v=new DataView(b.buffer,b.byteOffset,b.byteLength);
-  if(v.getUint16(8,true)!==1||b[13]!==1||(b[12]!==1&&b[12]!==2)||v.getUint16(14,true)!==0)throw Error('Is PXT version ya algorithm ka support nahi hai.');
+  if(v.getUint16(8,true)!==1||b[13]!==1||(b[12]!==1&&b[12]!==2)||v.getUint16(14,true)!==0)throw Error('This PXT version cannot have algorithm support.');
   const plen=Number(v.getBigUint64(132,true));
   if(b.length!==140+plen)throw Error('File adhoori ya corrupt hai.');
   return{kdf:b[12],id:b.slice(16,32),salt:b.slice(32,48),t:v.getUint32(48,true),m:v.getUint32(52,true),p:v.getUint32(56,true),wn:b.slice(60,72),wk:b.slice(72,120),pn:b.slice(120,132),plen};
@@ -139,7 +139,7 @@ async function unlock(buf,pw){
   const{H,aad,dek}=await unwrap(buf,pw);let plain;
   try{plain=await gcm('decrypt',dek,H.pn,aad,buf.subarray(140))}catch{throw Error('CORRUPT')}
   const s=readSecs(plain),info=JSON.parse(dec.decode(s[1])),ci=s[4][0];let body=s[4].subarray(1);
-  if(ci===2)body=await pipe(body,DecompressionStream,'deflate-raw');else if(ci!==0)throw Error('Is compression ka support nahi hai.');
+  if(ci===2)body=await pipe(body,DecompressionStream,'deflate-raw');else if(ci!==0)throw Error('cannot support this compression.');
   return{H,info,bytes:body,fp:s[3],ci,ok:hex(await sha(body))===hex(s[3])};
 }
 async function convert(file,pw){
@@ -230,7 +230,7 @@ $('#pGo').onclick=()=>{const m=$('#pMsg'),a=$('#p0').value,b=$('#p1').value;
     const out=await rewrap(S.buf,a,b),chk=await unlock(out,b);
     if(!chk.ok)throw Error('Verify fail hua. Password change nahi hua.');
     S.buf=out;dl(out,S.name,'application/octet-stream');$('#dPw').close();['#p0','#p1','#p2'].forEach(s=>$(s).value='');
-    toast('Password badal gaya. Nayi .pxt file download hui. Purani file hata do.');
+    toast('Password changed. Nayi .New file stored in  your system.');
   }catch(e){msg(m,err(e))}});};
 </script>
 </body>
