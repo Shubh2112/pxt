@@ -10,7 +10,7 @@ Protected Xchange Technology is a password-protected image format with a browser
 🚀 Get Started
 
 Access the "PXT Converter" (https://shubh2112.github.io/pxt/) to create or open protected files.
-![image alt](https://github.com/Shubh2112/pxt/blob/e09773cd7b95bd7ca1487aec8bea6579676283ad/img/img001.png)
+https://github.com/Shubh2112/pxt/blob/e09773cd7b95bd7ca1487aec8bea6579676283ad/img/img001.png)
 
 📦 Create a New File
 
@@ -18,6 +18,8 @@ Select an image, set a password, and choose your preferred format:
 
 - ".pxt": Custom format that requires the PXT Converter website to open.
 - ".pxt.html": Self-contained HTML format that opens directly in a supported browser.
+- 
+![image alt](https://github.com/Shubh2112/pxt/blob/6b89c714d61ed713578c9ca23b412fc9c95a92e6/img/img002.png)
 
 📂 Open Existing Files
 
