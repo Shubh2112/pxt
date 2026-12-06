@@ -15,13 +15,14 @@ Access the "PXT Converter" (https://shubh2112.github.io/pxt/) to create or open 
 
 Select an image, set a password, and choose your preferred format:
 
-.pxt: Custom format that requires the PXT Converter website to open.
-.pxt.html: Self-contained HTML format that opens directly in a supported browser.
+- ".pxt": Custom format that requires the PXT Converter website to open.
+- ".pxt.html": Self-contained HTML format that opens directly in a supported browser.
 
 📂 Open Existing Files
 
-- ".pxt" → Open the converter website and select Open Existing File.
-- ".pxt.html" → Open the file directly in your browser.
+- ".pxt": Open the PXT Converter website and select Open Existing File.
+- ".pxt.html": Open the file directly in your browser.
+
 
 🔑 Password Protection
 
