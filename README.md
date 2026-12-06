@@ -30,6 +30,7 @@ Select an image, set a password, and choose your preferred format:
 🔑 Password Protection
 
 Both formats require the password set during file creation to access the protected image.
+![image alt](https://github.com/Shubh2112/pxt/blob/0f9b736d7edf66e12875007143a04354e12b9ddd/img/img004.png)
 
 Tip: Keep your password safe and accessible.
 
