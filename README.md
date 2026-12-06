@@ -32,6 +32,7 @@ Both formats require the password set during file creation to access the protect
 ![image alt](https://github.com/Shubh2112/pxt/blob/0f9b736d7edf66e12875007143a04354e12b9ddd/img/img004.png)
 
 Tip: Keep your password safe and accessible.
+
 🔐 Enjoy your protected files with PXT! 🛡️
 
 ![image alt](https://github.com/Shubh2112/pxt/blob/6b49a66ad94e55681814d533055ae5f764291b69/img/img005.png)
