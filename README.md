@@ -25,7 +25,7 @@ Select an image, set a password, and choose your preferred format:
 
 - ".pxt": Open the PXT Converter website and select Open Existing File.
 - ".pxt.html": Open the file directly in your browser.
-
+![image alt](https://github.com/Shubh2112/pxt/blob/f66de1a588507e3f5a027e70af4a69e6105fa86f/img/img003.png)
 
 🔑 Password Protection
 
