@@ -1,4 +1,34 @@
 # pxt
-PXT (Protected Xchange Technology) is a password-protected image format. Its browser-based converter encrypts original images and metadata into ".pxt" files, preserving file integrity and enabling exact restoration without quality or data loss.  Privacy · Portability · Preservation
+PXT (Protected Xchange Technology) is a password-protected image format. Its browser-based converter encrypts original images and metadata into ".pxt" files, preserving file integrity and enabling exact restoration without quality or data loss.
 
 Website redirect :- https://shubh2112.github.io/pxt/
+
+🔐 PXT Converter
+
+Protected Xchange Technology is a password-protected image format with a browser-based converter and viewer.
+
+🚀 Get Started
+
+Access the "PXT Converter" (YOUR_CONVERTER_URL) to create or open protected files.
+
+📦 Create a New File
+
+Select an image, set a password, and choose your preferred format:
+
+.pxt: Custom format that requires the PXT Converter website to open.
+.pxt.html: Self-contained HTML format that opens directly in a supported browser.
+
+📂 Open Existing Files
+
+- ".pxt" → Open the converter website and select Open Existing File.
+- ".pxt.html" → Open the file directly in your browser.
+
+🔑 Password Protection
+
+Both formats require the password set during file creation to access the protected image.
+
+Tip: Keep your password safe and accessible.
+
+---
+
+Privacy · Portability · Preservation
